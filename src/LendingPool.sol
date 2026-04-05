@@ -63,11 +63,7 @@ contract LendingPool is ILendingPool, ERC4626, ReentrancyGuard, Pausable, Ownabl
 
     // ─── Constructor ─────────────────────────────────────────────────
 
-    constructor(
-        IERC20 _usdc,
-        ICardPriceOracle _oracle,
-        IERC721 _pokemonNFT
-    )
+    constructor(IERC20 _usdc, ICardPriceOracle _oracle, IERC721 _pokemonNFT)
         ERC4626(_usdc)
         ERC20("PokeLend USDC", "plUSDC")
         Ownable(msg.sender)

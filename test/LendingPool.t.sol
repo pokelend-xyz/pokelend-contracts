@@ -89,7 +89,9 @@ contract LendingPoolTest is Test {
         oracle = new MockCardPriceOracle();
 
         pool = new LendingPool(IERC20(address(usdc)), ICardPriceOracle(address(oracle)), IERC721(address(nft)));
-        engine = new LiquidationEngine(pool, ICardPriceOracle(address(oracle)), IERC721(address(nft)), IERC20(address(usdc)));
+        engine = new LiquidationEngine(
+            pool, ICardPriceOracle(address(oracle)), IERC721(address(nft)), IERC20(address(usdc))
+        );
 
         pool.setLiquidationEngine(address(engine));
 

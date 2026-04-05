@@ -36,20 +36,12 @@ contract DeployLendingScript is Script {
         console.log("CardPriceOracle:", address(oracle));
 
         // 2. Deploy LendingPool
-        LendingPool pool = new LendingPool(
-            IERC20(USDC_E),
-            ICardPriceOracle(address(oracle)),
-            IERC721(COURTYARD_NFT)
-        );
+        LendingPool pool = new LendingPool(IERC20(USDC_E), ICardPriceOracle(address(oracle)), IERC721(COURTYARD_NFT));
         console.log("LendingPool:", address(pool));
 
         // 3. Deploy LiquidationEngine
-        LiquidationEngine engine = new LiquidationEngine(
-            pool,
-            ICardPriceOracle(address(oracle)),
-            IERC721(COURTYARD_NFT),
-            IERC20(USDC_E)
-        );
+        LiquidationEngine engine =
+            new LiquidationEngine(pool, ICardPriceOracle(address(oracle)), IERC721(COURTYARD_NFT), IERC20(USDC_E));
         console.log("LiquidationEngine:", address(engine));
 
         // 4. Wire up liquidation engine

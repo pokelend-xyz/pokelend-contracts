@@ -54,12 +54,9 @@ contract LiquidationEngine is ReentrancyGuard, Pausable, Ownable2Step, IERC721Re
 
     // ─── Constructor ─────────────────────────────────────────────────
 
-    constructor(
-        LendingPool _lendingPool,
-        ICardPriceOracle _oracle,
-        IERC721 _pokemonNFT,
-        IERC20 _usdc
-    ) Ownable(msg.sender) {
+    constructor(LendingPool _lendingPool, ICardPriceOracle _oracle, IERC721 _pokemonNFT, IERC20 _usdc)
+        Ownable(msg.sender)
+    {
         lendingPool = _lendingPool;
         oracle = _oracle;
         pokemonNFT = _pokemonNFT;
